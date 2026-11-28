@@ -295,20 +295,22 @@ code {
 .unit-foot { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .unit-foot p { margin: 0; }
 
-.upcoming { margin-top: 1rem; border-top: 2px solid var(--ink); }
-.upcoming details { border-bottom: 1px solid var(--line); }
-.upcoming summary {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1rem .25rem; cursor: pointer; list-style: none;
+
+/* Navegação entre módulos */
+.mod-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; }
+.mod-nav a {
+  display: inline-block; padding: .4rem .85rem;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: var(--radius);
+  font-weight: 700; text-decoration: none;
 }
-.upcoming summary::-webkit-details-marker { display: none; }
-.upcoming summary::before {
-  content: "+"; font-family: var(--font-code); font-weight: 600;
-  width: 1.2rem; flex-shrink: 0; color: var(--accent);
-}
-.upcoming details[open] summary::before { content: "−"; }
-.upcoming .u-title { flex: 1; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
-.upcoming details p { margin: 0 0 1rem 1.7rem; color: var(--muted); max-width: 62ch; }
+.mod-nav a:hover { background: var(--ink); color: var(--bg); }
+
+/* Conteúdo que ainda será publicado */
+.lesson-links a[data-soon],
+.unit-meta a[data-soon] { color: var(--muted); border-color: var(--muted); border-style: dashed; }
+.lesson-links a[data-soon]:hover { background: var(--bg-alt); color: var(--ink); border-color: var(--ink); }
+.unit-meta a[data-soon] { display: inline-block; padding: 0 .35rem; border-width: 1px; border-radius: 4px; font-weight: 400; }
 
 /* ---------- Grupo ---------- */
 .team {

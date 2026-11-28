@@ -86,11 +86,11 @@
             </div>
             <div>
               <dt>O que você encontra</dt>
-              <dd>Seis módulos com texto curto, glossário, videoaulas de 5 a 7 minutos, exercícios e o código de cada etapa.</dd>
+              <dd>Um módulo de preparação e seis módulos, com 23 videoaulas de 5 a 7 minutos, exercícios e o código de cada etapa.</dd>
             </div>
             <div>
               <dt>Acessível</dt>
-              <dd>Vídeos com legendas em português e transcrição na mesma página, site navegável por teclado e código em texto selecionável.</dd>
+              <dd>Vídeos com legendas em português no YouTube, site navegável por teclado e código em texto selecionável.</dd>
             </div>
             <div>
               <dt>Aberto</dt>
@@ -114,32 +114,82 @@
       <div class="wrap">
         <h2 id="titulo-aulas">Aulas</h2>
         <p class="lead narrow">
-          O curso tem seis módulos. Cada módulo reúne várias aulas, com vídeo, transcrição e exercício.
-          O Módulo 1 abaixo é um exemplo da estrutura; o conteúdo real será publicado ao longo do semestre.
+          O curso tem um módulo de preparação e seis módulos, com 23 videoaulas de 5 a 7 minutos.
+          Cada aula tem vídeo e exercício. Os vídeos já publicados abrem no YouTube, com legendas;
+          os demais entram à medida que forem gravados.
         </p>
 
         <p class="sr-only" id="soon-msg" role="status"></p>
 
-        <!-- Unidade de exemplo -->
-        <article class="unit" aria-labelledby="unit-1-titulo">
+        <nav class="mod-nav" aria-label="Módulos do curso">
+          <ul>
+            <li><a href="#modulo-0">Comece aqui</a></li>
+            <li><a href="#modulo-1">Módulo 1</a></li>
+            <li><a href="#modulo-2">Módulo 2</a></li>
+            <li><a href="#modulo-3">Módulo 3</a></li>
+            <li><a href="#modulo-4">Módulo 4</a></li>
+            <li><a href="#modulo-5">Módulo 5</a></li>
+            <li><a href="#modulo-6">Módulo 6</a></li>
+          </ul>
+        </nav>
+
+        <article class="unit" id="modulo-0" aria-labelledby="unit-0-titulo">
+          <header class="unit-head">
+            <div>
+              <p class="unit-tag">Módulo 0</p>
+              <h3 id="unit-0-titulo">Comece aqui</h3>
+            </div>
+            <span class="badge">Vídeos disponíveis</span>
+          </header>
+
+          <p class="unit-goal">Ao final, o computador está pronto e o seu primeiro programa roda no terminal.</p>
+
+          <dl class="unit-meta">
+            <div><dt>Aulas</dt><dd>1</dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>nenhum</dd></div>
+            <div><dt>Você termina com</dt><dd>o arquivo <code>ola.js</code> rodando</dd></div>
+          </dl>
+
+          <ol class="lessons">
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 0.1: Preparando o ambiente e rodando seu primeiro programa</h4>
+                <p>Instalar o Node.js e o editor, abrir o terminal e rodar o primeiro programa.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 0.1">
+                <li><a href="https://youtu.be/rzgPYHNB7is" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+          </ol>
+
+          <footer class="unit-foot">
+            <p><strong>Fechamento do módulo</strong></p>
+            <ul class="lesson-links" aria-label="Fechamento do módulo 0">
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
+            </ul>
+          </footer>
+        </article>
+
+        <article class="unit" id="modulo-1" aria-labelledby="unit-1-titulo">
           <header class="unit-head">
             <div>
               <p class="unit-tag">Módulo 1</p>
               <h3 id="unit-1-titulo">Como a Web conversa</h3>
             </div>
-            <span class="badge">Exemplo de estrutura</span>
+            <span class="badge">Vídeos disponíveis</span>
           </header>
 
-          <p class="unit-goal">
-            Ao final, você sabe dizer quem pede e quem responde em uma conversa na Web,
-            e tem a primeira rota da API funcionando: <code>GET /status</code>.
-          </p>
+          <p class="unit-goal">Ao final, você sabe dizer quem pede e quem responde em uma conversa na Web, e tem a primeira rota da API funcionando: <code>GET /status</code>.</p>
 
           <dl class="unit-meta">
             <div><dt>Aulas</dt><dd>3</dd></div>
-            <div><dt>Vídeo</dt><dd>cerca de 18 min</dd></div>
-            <div><dt>Pré-requisitos</dt><dd>nenhum</dd></div>
-            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v1 do repositório</a></dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>Comece aqui</dd></div>
+            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v1 do repositório<span class="sr-only"> (em breve)</span></a></dd></div>
           </dl>
 
           <ol class="lessons">
@@ -147,38 +197,30 @@
               <div class="lesson-info">
                 <h4>Aula 1.1: Quem pede e quem responde</h4>
                 <p>Cliente e servidor explicados com o balcão de uma biblioteca.</p>
-                <p class="lesson-time">Vídeo de 5 a 7 min</p>
               </div>
               <ul class="lesson-links" aria-label="Materiais da aula 1.1">
-                <li><a href="#" data-soon>Vídeo</a></li>
-                <li><a href="#" data-soon>Transcrição</a></li>
-                <li><a href="#" data-soon>Exercício</a></li>
+                <li><a href="https://youtu.be/MN7ErXt0ZQU" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
               </ul>
             </li>
-
             <li class="lesson">
               <div class="lesson-info">
-                <h4>Aula 1.2: O que é HTTP</h4>
+                <h4>Aula 1.2: A língua da Web: o que é HTTP</h4>
                 <p>Requisição, resposta e a ideia de que toda conversa segue regras.</p>
-                <p class="lesson-time">Vídeo de 5 a 7 min</p>
               </div>
               <ul class="lesson-links" aria-label="Materiais da aula 1.2">
-                <li><a href="#" data-soon>Vídeo</a></li>
-                <li><a href="#" data-soon>Transcrição</a></li>
-                <li><a href="#" data-soon>Exercício</a></li>
+                <li><a href="https://youtu.be/ucPx-AJMnbY" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
               </ul>
             </li>
-
             <li class="lesson">
               <div class="lesson-info">
                 <h4>Aula 1.3: Sua primeira rota</h4>
                 <p>Criar e testar o <code>GET /status</code> no seu computador.</p>
-                <p class="lesson-time">Vídeo de 5 a 7 min</p>
               </div>
               <ul class="lesson-links" aria-label="Materiais da aula 1.3">
-                <li><a href="#" data-soon>Vídeo</a></li>
-                <li><a href="#" data-soon>Transcrição</a></li>
-                <li><a href="#" data-soon>Exercício</a></li>
+                <li><a href="https://youtu.be/HPMJbu_DegA" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
               </ul>
             </li>
           </ol>
@@ -186,37 +228,358 @@
           <footer class="unit-foot">
             <p><strong>Fechamento do módulo</strong></p>
             <ul class="lesson-links" aria-label="Fechamento do módulo 1">
-              <li><a href="#" data-soon>Resumo e glossário</a></li>
-              <li><a href="#" data-soon>Quiz do módulo</a></li>
-              <li><a href="#" data-soon>Gabarito</a></li>
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
             </ul>
           </footer>
         </article>
 
-        <!-- Demais módulos -->
-        <h3 class="subhead">Os próximos módulos</h3>
-        <div class="upcoming">
-          <details>
-            <summary><span class="u-title">Módulo 2: Rotas como endereços</span><span class="badge badge-soft">Em breve</span></summary>
-            <p>URL, parâmetros, query strings e códigos HTTP. Você cria <code>GET /livros</code> e <code>GET /livros/:id</code>.</p>
-          </details>
-          <details>
-            <summary><span class="u-title">Módulo 3: Cadastro de livros</span><span class="badge badge-soft">Em breve</span></summary>
-            <p>JSON, POST, PUT, DELETE e CRUD. Você cadastra, altera e exclui livros, ainda em memória.</p>
-          </details>
-          <details>
-            <summary><span class="u-title">Módulo 4: Dados que permanecem</span><span class="badge badge-soft">Em breve</span></summary>
-            <p>Persistência, tabelas e chaves. Você conecta a API ao SQLite e reinicia o servidor sem perder os livros.</p>
-          </details>
-          <details>
-            <summary><span class="u-title">Módulo 5: Entradas seguras</span><span class="badge badge-soft">Em breve</span></summary>
-            <p>Middleware, validação e erros. Você valida campos e padroniza as mensagens de erro.</p>
-          </details>
-          <details>
-            <summary><span class="u-title">Módulo 6: Qualidade e publicação</span><span class="badge badge-soft">Em breve</span></summary>
-            <p>Testes automatizados, documentação e uso responsável. Você testa as rotas e documenta a API.</p>
-          </details>
-        </div>
+        <article class="unit" id="modulo-2" aria-labelledby="unit-2-titulo">
+          <header class="unit-head">
+            <div>
+              <p class="unit-tag">Módulo 2</p>
+              <h3 id="unit-2-titulo">Rotas como endereços</h3>
+            </div>
+            <span class="badge">Vídeos disponíveis</span>
+          </header>
+
+          <p class="unit-goal">Ao final, você tem as rotas de consulta da biblioteca: <code>GET /livros</code>, <code>GET /livros/:id</code> e o filtro por autor.</p>
+
+          <dl class="unit-meta">
+            <div><dt>Aulas</dt><dd>3</dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>Módulo 1</dd></div>
+            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v2 do repositório<span class="sr-only"> (em breve)</span></a></dd></div>
+          </dl>
+
+          <ol class="lessons">
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 2.1: Rotas são endereços: criando GET /livros</h4>
+                <p>Rota como endereço e a lista de livros devolvida pela API.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 2.1">
+                <li><a href="https://youtu.be/D-bg8fjEU64" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 2.2: Buscando um livro específico</h4>
+                <p>Parâmetro de rota: buscar um livro pelo número com <code>/livros/:id</code>.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 2.2">
+                <li><a href="https://youtu.be/XZZWLEy7yOs" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 2.3: Filtrando a lista e entendendo os códigos HTTP</h4>
+                <p>Query string para filtrar por autor e o significado dos códigos 200, 400, 404 e 500.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 2.3">
+                <li><a href="https://youtu.be/r-dl4DohrGU" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+          </ol>
+
+          <footer class="unit-foot">
+            <p><strong>Fechamento do módulo</strong></p>
+            <ul class="lesson-links" aria-label="Fechamento do módulo 2">
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
+            </ul>
+          </footer>
+        </article>
+
+        <article class="unit" id="modulo-3" aria-labelledby="unit-3-titulo">
+          <header class="unit-head">
+            <div>
+              <p class="unit-tag">Módulo 3</p>
+              <h3 id="unit-3-titulo">Cadastro de livros</h3>
+            </div>
+            <span class="badge">Vídeos disponíveis</span>
+          </header>
+
+          <p class="unit-goal">Ao final, você tem um CRUD completo: cadastra, altera e exclui livros, ainda na memória.</p>
+
+          <dl class="unit-meta">
+            <div><dt>Aulas</dt><dd>4</dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>Módulo 2</dd></div>
+            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v3 do repositório<span class="sr-only"> (em breve)</span></a></dd></div>
+          </dl>
+
+          <ol class="lessons">
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 3.1: A forma dos dados: o que é JSON</h4>
+                <p>A ficha de um livro escrita em texto: regras e erros comuns do JSON.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 3.1">
+                <li><a href="https://youtu.be/IQWwVJ0zI6o" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 3.2: Cadastrando um livro: POST</h4>
+                <p>Enviar um livro novo no corpo do pedido e receber o código 201.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 3.2">
+                <li><a href="https://youtu.be/oO4-p-30yw8" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 3.3: Alterando e excluindo: PUT e DELETE</h4>
+                <p>Corrigir a ficha inteira com PUT e excluir um livro com DELETE.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 3.3">
+                <li><a href="https://youtu.be/gUkYrH0yygQ" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 3.4: Juntando tudo: o que é CRUD</h4>
+                <p>As quatro operações juntas e a API completa do módulo.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 3.4">
+                <li><a href="https://youtu.be/dnpxcwdlPvg" target="_blank" rel="noopener">Vídeo<span class="sr-only"> (abre no YouTube, em nova aba)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+          </ol>
+
+          <footer class="unit-foot">
+            <p><strong>Fechamento do módulo</strong></p>
+            <ul class="lesson-links" aria-label="Fechamento do módulo 3">
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
+            </ul>
+          </footer>
+        </article>
+
+        <article class="unit" id="modulo-4" aria-labelledby="unit-4-titulo">
+          <header class="unit-head">
+            <div>
+              <p class="unit-tag">Módulo 4</p>
+              <h3 id="unit-4-titulo">Dados que permanecem</h3>
+            </div>
+            <span class="badge badge-soft">Vídeos em breve</span>
+          </header>
+
+          <p class="unit-goal">Ao final, os livros ficam guardados em um banco SQLite e continuam lá depois de reiniciar o servidor.</p>
+
+          <dl class="unit-meta">
+            <div><dt>Aulas</dt><dd>4</dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>Módulo 3</dd></div>
+            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v4 do repositório<span class="sr-only"> (em breve)</span></a></dd></div>
+          </dl>
+
+          <ol class="lessons">
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 4.1: Por que os livros somem quando o servidor reinicia</h4>
+                <p>Por que os dados da memória se perdem e o que é persistência.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 4.1">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 4.2: Onde guardar dados: bancos, tabelas e chaves</h4>
+                <p>Tabelas, registros, chave primária e os quatro comandos básicos de SQL.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 4.2">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 4.3: Esperar sem travar: código assíncrono</h4>
+                <p>Pedir algo que demora e continuar trabalhando: promessas, <code>async</code> e <code>await</code>.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 4.3">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 4.4: Conectando a API ao SQLite</h4>
+                <p>Trocar a lista da memória por um banco SQLite e conferir que os livros permanecem.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 4.4">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+          </ol>
+
+          <footer class="unit-foot">
+            <p><strong>Fechamento do módulo</strong></p>
+            <ul class="lesson-links" aria-label="Fechamento do módulo 4">
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
+            </ul>
+          </footer>
+        </article>
+
+        <article class="unit" id="modulo-5" aria-labelledby="unit-5-titulo">
+          <header class="unit-head">
+            <div>
+              <p class="unit-tag">Módulo 5</p>
+              <h3 id="unit-5-titulo">Entradas seguras</h3>
+            </div>
+            <span class="badge badge-soft">Vídeos em breve</span>
+          </header>
+
+          <p class="unit-goal">Ao final, a API confere os dados que recebe, responde erros claros e tem o código organizado em camadas.</p>
+
+          <dl class="unit-meta">
+            <div><dt>Aulas</dt><dd>4</dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>Módulo 4</dd></div>
+            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v5 do repositório<span class="sr-only"> (em breve)</span></a></dd></div>
+          </dl>
+
+          <ol class="lessons">
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 5.1: Nem todo dado de fora é confiável</h4>
+                <p>O que acontece quando o cliente manda dados errados e por que conferir.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 5.1">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 5.2: O porteiro da API: middleware</h4>
+                <p>Middleware: a função que fica entre o pedido e a rota.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 5.2">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 5.3: Validando campos e devolvendo erros claros</h4>
+                <p>Validar título e autor, responder 400 e padronizar os erros.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 5.3">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 5.4: Arrumando a casa: organizando o código em camadas</h4>
+                <p>Separar rotas, validação e acesso ao banco, sem mudar o que a API faz.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 5.4">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+          </ol>
+
+          <footer class="unit-foot">
+            <p><strong>Fechamento do módulo</strong></p>
+            <ul class="lesson-links" aria-label="Fechamento do módulo 5">
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
+            </ul>
+          </footer>
+        </article>
+
+        <article class="unit" id="modulo-6" aria-labelledby="unit-6-titulo">
+          <header class="unit-head">
+            <div>
+              <p class="unit-tag">Módulo 6</p>
+              <h3 id="unit-6-titulo">Qualidade e publicação</h3>
+            </div>
+            <span class="badge badge-soft">Vídeos em breve</span>
+          </header>
+
+          <p class="unit-goal">Ao final, a API tem testes automatizados, documentação interativa e os cuidados para ser compartilhada.</p>
+
+          <dl class="unit-meta">
+            <div><dt>Aulas</dt><dd>4</dd></div>
+            <div><dt>Cada vídeo</dt><dd>5 a 7 min</dd></div>
+            <div><dt>Pré-requisitos</dt><dd>Módulo 5</dd></div>
+            <div><dt>Código desta etapa</dt><dd><a href="#" data-soon>versão v6 do repositório<span class="sr-only"> (em breve)</span></a></dd></div>
+          </dl>
+
+          <ol class="lessons">
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 6.1: Por que testar e seu primeiro teste automatizado</h4>
+                <p>O que é um teste automatizado e como rodar o primeiro com Jest.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 6.1">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 6.2: Testando também o que dá errado</h4>
+                <p>Testes de cadastro, de erro, de exclusão e de rota desconhecida.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 6.2">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 6.3: Documentando a API com Swagger</h4>
+                <p>Descrever as rotas com OpenAPI e testá-las pelo Swagger UI.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 6.3">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+            <li class="lesson">
+              <div class="lesson-info">
+                <h4>Aula 6.4: Usando a API com responsabilidade</h4>
+                <p>Dados pessoais, segredos fora do código e o que falta antes de publicar uma API.</p>
+              </div>
+              <ul class="lesson-links" aria-label="Materiais da aula 6.4">
+                <li><a href="#" data-soon>Vídeo<span class="sr-only"> (em breve)</span></a></li>
+                <li><a href="#" data-soon>Exercício<span class="sr-only"> (em breve)</span></a></li>
+              </ul>
+            </li>
+          </ol>
+
+          <footer class="unit-foot">
+            <p><strong>Fechamento do módulo</strong></p>
+            <ul class="lesson-links" aria-label="Fechamento do módulo 6">
+              <li><a href="#" data-soon>Resumo e glossário<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Quiz do módulo<span class="sr-only"> (em breve)</span></a></li>
+              <li><a href="#" data-soon>Gabarito<span class="sr-only"> (em breve)</span></a></li>
+            </ul>
+          </footer>
+        </article>
+
       </div>
     </section>
 
