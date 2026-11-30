@@ -413,6 +413,7 @@ code {
 .pip[data-state="wrong"] { background: var(--bad); border-color: var(--bad); color: var(--bad-ink); }
 .pip[data-state="wrong"]::after { content: "\2715"; }
 
+.quiz-lesson { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: var(--muted); }
 .quiz-q {
   margin: 0 0 1rem; max-width: 60ch;
   font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; line-height: 1.3;
@@ -464,6 +465,21 @@ code {
 .quiz-review .is-wrong .review-status { color: var(--bad); }
 .review-q { font-weight: 700; }
 .review-why { color: var(--muted); }
+
+/* Resumo e glossário */
+.guide-title { margin: 1.5rem 0 .6rem; font-family: var(--font-head); font-size: 1.15rem; }
+.quiz-head + .guide-title { margin-top: 1.25rem; }
+.guide-list { margin: 0; padding-left: 1.25rem; max-width: 68ch; }
+.guide-list li { margin-bottom: .7rem; }
+.gloss { margin: 0; border-top: 2px solid var(--ink); }
+.gloss > div {
+  display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .25rem 1.5rem;
+  padding: .7rem 0; border-bottom: 1px solid var(--line);
+}
+.gloss dt { font-family: var(--font-head); font-weight: 700; }
+.gloss dd { margin: 0; max-width: 62ch; }
+.gloss code, .guide-list code { font-size: .85em; background: var(--surface); }
+@media (max-width: 640px) { .gloss > div { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
   .quiz, .quiz.is-open { transition: none; }

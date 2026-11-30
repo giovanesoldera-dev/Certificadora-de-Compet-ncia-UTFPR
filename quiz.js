@@ -50,7 +50,7 @@
   function buildHead(p) {
     var s = p.state;
     var h = make('div', 'quiz-head');
-    h.appendChild(make('span', 'quiz-stamp', 'Aula ' + s.lesson));
+    h.appendChild(make('span', 'quiz-stamp', s.stamp));
     h.appendChild(make('h4', '', s.title));
     var close = make('button', 'btn quiz-close', 'Fechar exercício');
     close.type = 'button';
@@ -74,6 +74,8 @@
       prog.appendChild(p.ui.pips);
     }
     p.body.appendChild(prog);
+
+    if (q.lesson) p.body.appendChild(make('p', 'quiz-lesson', 'Aula ' + q.lesson));
 
     var qid = 'quiz-' + p.n + '-q';
     var qEl = fill(make('p', 'quiz-q'), q.q);
@@ -168,7 +170,7 @@
       trigger.appendChild(sc);
     }
     sc.textContent = right + '/' + total;
-    trigger.setAttribute('aria-label', 'Exercício, último resultado: ' + right + ' de ' + total);
+    trigger.setAttribute('aria-label', trigger.firstChild.textContent + ', último resultado: ' + right + ' de ' + total);
   }
 
   function renderSummary(p) {
@@ -194,7 +196,7 @@
       var chosen = s.answers[i];
       var ok = chosen === q.c;
       var li = make('li', ok ? 'is-correct' : 'is-wrong');
-      li.appendChild(make('p', 'review-status', 'Questão ' + (i + 1) + ': ' + (ok ? 'acertou' : 'errou')));
+      li.appendChild(make('p', 'review-status', 'Questão ' + (i + 1) + (q.lesson ? ' (aula ' + q.lesson + ')' : '') + ': ' + (ok ? 'acertou' : 'errou')));
       li.appendChild(fill(make('p', 'review-q'), q.q));
 
       var mine = make('p', 'review-ans');
@@ -234,6 +236,46 @@
     scrollTo(p, 'nearest');
   }
 
+  /* Resumo e glossário do módulo */
+  function renderGuide(p) {
+    var g = window.RESUMOS[p.n];
+    p.body.textContent = '';
+    p.body.appendChild(buildHead(p));
+
+    var t1 = make('h5', 'guide-title', 'Resumo');
+    t1.tabIndex = -1;
+    p.body.appendChild(t1);
+    var ul = make('ul', 'guide-list');
+    g.resumo.forEach(function (t) { ul.appendChild(fill(make('li'), t)); });
+    p.body.appendChild(ul);
+
+    p.body.appendChild(make('h5', 'guide-title', 'Glossário'));
+    var dl = make('dl', 'gloss');
+    g.glossario.forEach(function (par) {
+      var row = make('div');
+      row.appendChild(fill(make('dt'), par[0]));
+      row.appendChild(fill(make('dd'), par[1]));
+      dl.appendChild(row);
+    });
+    p.body.appendChild(dl);
+
+    var actions = make('div', 'quiz-actions');
+    var quiz = p.triggers.filter(function (t) { return t.getAttribute('data-quiz') === 'modulo-' + p.n; })[0];
+    if (quiz) {
+      var go = make('button', 'btn btn-primary', 'Fazer o quiz do módulo');
+      go.type = 'button';
+      go.addEventListener('click', function () { openPanel(p, quiz); });
+      actions.appendChild(go);
+    }
+    var close = make('button', 'btn', 'Fechar');
+    close.type = 'button';
+    close.addEventListener('click', function () { closePanel(p, true); });
+    actions.appendChild(close);
+    p.body.appendChild(actions);
+
+    t1.focus({ preventScroll: true });
+  }
+
   function closePanel(p, returnFocus) {
     p.el.classList.remove('is-open');
     p.el.setAttribute('inert', '');
@@ -241,10 +283,25 @@
     if (returnFocus && p.trigger) p.trigger.focus();
   }
 
+  // Junta as questões de todas as aulas do módulo, na ordem das aulas
+  function moduleQuestions(n) {
+    var out = [];
+    Object.keys(DATA)
+      .filter(function (k) { return k.split('.')[0] === n; })
+      .sort(function (a, b) { return parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10); })
+      .forEach(function (k) {
+        DATA[k].forEach(function (q) { out.push({ q: q.q, o: q.o, c: q.c, e: q.e, lesson: k }); });
+      });
+    return out;
+  }
+
   function openPanel(p, trigger) {
     var lesson = trigger.getAttribute('data-quiz');
-    var qs = DATA[lesson];
-    if (!qs || !qs.length) {
+    var isGuide = lesson === 'resumo';
+    var isModule = lesson.indexOf('modulo') === 0;
+    var qs = isGuide ? [] : (isModule ? moduleQuestions(p.n) : DATA[lesson]);
+    var missing = isGuide ? !(window.RESUMOS && window.RESUMOS[p.n]) : (!qs || !qs.length);
+    if (missing) {
       var msg = document.getElementById('soon-msg');
       if (msg) msg.textContent = 'Este exercício ainda será publicado.';
       return;
@@ -260,12 +317,21 @@
       if (o !== p && o.el.classList.contains('is-open')) closePanel(o, false);
     });
 
-    var heading = trigger.closest('.lesson').querySelector('h4').textContent;
+    var stamp, title;
+    if (isModule || isGuide) {
+      stamp = 'Módulo ' + p.n;
+      title = (isGuide ? 'Resumo e glossário: ' : 'Quiz do módulo: ') + p.el.closest('.unit').querySelector('.unit-head h3').textContent;
+    } else {
+      var heading = trigger.closest('.lesson').querySelector('h4').textContent;
+      stamp = 'Aula ' + lesson;
+      title = heading.replace(/^Aula\s+[\d.]+:\s*/, '');
+    }
     p.trigger = trigger;
     p.ui = {};
     p.state = {
       lesson: lesson,
-      title: heading.replace(/^Aula\s+[\d.]+:\s*/, ''),
+      stamp: stamp,
+      title: title,
       qs: qs,
       idx: 0,
       answers: qs.map(function () { return null; }),
@@ -275,7 +341,8 @@
 
     p.el.removeAttribute('inert');
     p.el.classList.add('is-open');
-    renderQuestion(p, false);
+    if (isGuide) renderGuide(p);
+    else renderQuestion(p, false);
 
     if (wasOpen) {
       scrollTo(p, 'nearest');
