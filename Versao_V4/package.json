@@ -1,0 +1,14 @@
+{
+  "name": "api-biblioteca",
+  "version": "1.0.0",
+  "description": "API da biblioteca - curso de construção de API do zero",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  }
+}

@@ -1,0 +1,38 @@
+### Status da API
+GET http://localhost:3000/status
+
+### Listar todos os livros
+GET http://localhost:3000/livros
+
+### Listar filtrando por autor
+GET http://localhost:3000/livros?autor=machado
+
+### Buscar um livro pelo id
+GET http://localhost:3000/livros/1
+
+### Buscar um livro que não existe
+GET http://localhost:3000/livros/99
+
+### Cadastrar um livro
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{
+  "titulo": "Memórias Póstumas de Brás Cubas",
+  "autor": "Machado de Assis"
+}
+
+### Alterar um livro
+PUT http://localhost:3000/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "autor": "Machado de Assis (edição revisada)"
+}
+
+### Excluir um livro
+DELETE http://localhost:3000/livros/2
+
+### Excluir um livro que não existe
+DELETE http://localhost:3000/livros/99
