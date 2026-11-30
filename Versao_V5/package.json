@@ -1,0 +1,14 @@
+{
+  "name": "api-biblioteca-modulo-5",
+  "version": "1.0.0",
+  "description": "API da biblioteca comunitária - fim do Módulo 5 (validação, erros padronizados e código em camadas)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7",
+    "sqlite": "^5.1.1"
+  }
+}

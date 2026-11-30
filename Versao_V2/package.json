@@ -1,0 +1,12 @@
+{
+  "name": "api-biblioteca-modulo-2",
+  "version": "1.0.0",
+  "description": "API da biblioteca comunitária - fim do Módulo 2 (rotas de consulta: GET /status, GET /livros, GET /livros/:id)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
