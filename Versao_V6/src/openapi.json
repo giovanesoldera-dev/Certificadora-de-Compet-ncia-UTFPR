@@ -1,0 +1,117 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API da Biblioteca Comunitária",
+    "version": "1.0.0",
+    "description": "API usada no curso API na Prática."
+  },
+  "paths": {
+    "/status": {
+      "get": {
+        "summary": "Verifica se a API está funcionando",
+        "responses": {
+          "200": { "description": "API funcionando" }
+        }
+      }
+    },
+    "/livros": {
+      "get": {
+        "summary": "Lista os livros",
+        "parameters": [
+          {
+            "name": "autor",
+            "in": "query",
+            "description": "Filtra pelo nome do autor",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de livros" }
+        }
+      },
+      "post": {
+        "summary": "Cadastra um livro",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LivroNovo" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Livro cadastrado" },
+          "400": { "description": "Dados inválidos" }
+        }
+      }
+    },
+    "/livros/{id}": {
+      "get": {
+        "summary": "Busca um livro pelo id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Livro encontrado" },
+          "404": { "description": "Livro não encontrado" }
+        }
+      },
+      "put": {
+        "summary": "Altera um livro existente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LivroNovo" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Livro alterado" },
+          "400": { "description": "Dados inválidos" },
+          "404": { "description": "Livro não encontrado" }
+        }
+      },
+      "delete": {
+        "summary": "Exclui um livro",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Livro excluído" },
+          "404": { "description": "Livro não encontrado" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LivroNovo": {
+        "type": "object",
+        "required": ["titulo", "autor"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "autor": { "type": "string" }
+        }
+      }
+    }
+  }
+}

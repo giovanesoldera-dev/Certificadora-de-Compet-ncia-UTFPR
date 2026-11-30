@@ -1,0 +1,55 @@
+### Status da API
+GET http://localhost:3000/status
+
+### Listar todos os livros
+GET http://localhost:3000/livros
+
+### Listar filtrando por autor
+GET http://localhost:3000/livros?autor=machado
+
+### Buscar um livro pelo id
+GET http://localhost:3000/livros/1
+
+### Cadastrar um livro
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "autor": "Machado de Assis"
+}
+
+### Alterar um livro
+PUT http://localhost:3000/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "autor": "Machado de Assis (edição revisada)"
+}
+
+### Excluir um livro
+DELETE http://localhost:3000/livros/1
+
+### --- Pedidos ruins (vídeo 5.1 / 5.3) ---
+
+### Sem o autor
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{ "titulo": "Livro sem autor" }
+
+### Título vazio
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{ "titulo": "", "autor": "Alguém" }
+
+### Título que não é texto
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{ "titulo": 12345, "autor": "Alguém" }
+
+### Rota que não existe
+GET http://localhost:3000/estante-que-nao-existe
